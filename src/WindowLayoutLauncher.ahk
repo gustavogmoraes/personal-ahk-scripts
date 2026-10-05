@@ -247,7 +247,7 @@ OpenLayoutMenu(*) {
     CapturedWindow := hwnd
     CapturedPid := WinGetPID(hwnd)
     CapturedClass := WinGetClass(hwnd)
-    WinGetPos ,,, &width, &height, hwnd
+    WinGetPos ,, &width, &height, hwnd
     global CapturedWidth := width
     global CapturedHeight := height
     global CapturedMaximized := WinGetMinMax(hwnd) = 1
