@@ -9,8 +9,9 @@ to open one popup menu for the window that was active at that moment. It will
 offer exact outer-window sizes and monitor-relative layouts without injecting a
 DLL or installing per-layout global shortcuts. Under Exact sizes, the first line shows the captured window size. Place at
 chooses where the next exact size lands. Center is the default. Choosing a
-place does not move a window, and the size menu stays open. Save current size
-stores that outer size in layouts.json. Delete custom size is on the tray icon.
+place does not move a window, and the size menu stays open. New size asks for
+a width and height. Save current size stores the captured outer size. Both go
+into layouts.json. Delete custom size is on the tray icon.
 Saving or deleting a size does not move a window. If layouts.json cannot be
 read, it is left in place and the built-in sizes stay available.
 

@@ -50,6 +50,17 @@ CustomExactLayouts(data) {
     return found
 }
 
+ParseExactSize(text) {
+    text := Trim(text)
+    if !RegExMatch(text, "^(\d+)\s*(?:[xX×*,]|\s)\s*(\d+)$", &match)
+        return {ok: false, error: "Use width x height, for example 1280x720."}
+    width := Number(match[1])
+    height := Number(match[2])
+    if !(width is Integer) || !(height is Integer) || width < 1 || height < 1
+        return {ok: false, error: "Width and height must be whole numbers greater than zero."}
+    return {ok: true, width: width, height: height}
+}
+
 SaveCustomExact(path, defaultsPath, label, width, height) {
     if !(width is Integer) || !(height is Integer) || width < 1 || height < 1
         return "The captured window has no size to save."

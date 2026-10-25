@@ -64,6 +64,7 @@ BuildLayoutMenu() {
     exact.Add "1024 × 768", ApplyExact.Bind(1024, 768)
     for item in CustomExactSizes
         AddExactItem(exact, item.label, ApplyExact.Bind(item.width, item.height))
+    exact.Add "New size...", CreateExactSize
     exact.Add "Save current size...", SaveCurrentSize
     exact.Add
     exact.Add "Place at", (*) => 0
@@ -138,6 +139,33 @@ AddExactItem(exactMenu, label, callback) {
     }
 }
 
+CreateExactSize(*) {
+    asked := InputBox("Width x height:", "New size", "w360")
+    if (asked.Result != "OK")
+        return
+    parsed := ParseExactSize(asked.Value)
+    if !parsed.ok {
+        MsgBox parsed.error, "Window Layout Launcher", "Icon!"
+        return
+    }
+    named := InputBox("Name:", "New size", "w360", parsed.width " × " parsed.height)
+    if (named.Result != "OK")
+        return
+    name := Trim(named.Value)
+    if (name = "")
+        return
+    if IsReservedSizeLabel(name) {
+        MsgBox "That name is already used.", "Window Layout Launcher", "Icon!"
+        return
+    }
+    saved := SaveCustomExact(LayoutConfigPath(), LayoutDefaultsPath(), name, parsed.width, parsed.height)
+    if (saved != "") {
+        MsgBox saved, "Window Layout Launcher", "Icon!"
+        return
+    }
+    global LayoutMenu := BuildLayoutMenu()
+}
+
 SaveCurrentSize(*) {
     global CapturedWidth, CapturedHeight, CapturedMaximized, CustomExactSizes
     if (CapturedWidth < 1 || CapturedHeight < 1) {
@@ -181,7 +209,7 @@ IsReservedSizeLabel(name) {
     global CustomExactSizes
     if (SubStr(name, 1, 8) = "Current:")
         return true
-    if (name = "Place at" || name = "Save current size...")
+    if (name = "Place at" || name = "Save current size..." || name = "New size...")
         return true
     for builtin in ["1920 × 1080", "1600 × 900", "1440 × 900", "1280 × 720", "1024 × 768"]
         if (builtin = name)
