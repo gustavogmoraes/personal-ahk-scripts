@@ -33,5 +33,22 @@ Create a source package with:
 .\Package-Source.ps1
 ```
 
-This repository is under active construction; the currently tracked source is
-the authoritative implementation and test foundation.
+## ChatGPT Mini toggle
+
+Run `src/ChatGPTMiniToggle.ahk` with 64-bit AutoHotkey v2, then use the
+shortcut shown under **Keyboard shortcuts → Show Mini**. While Mini is visible,
+the shortcut hides its window, including when another app has focus. When Mini
+is hidden, ChatGPT handles the shortcut and focuses the composer.
+
+The helper checks `keybindings.json` in `CODEX_HOME` (normally `~/.codex`)
+every half second. Changing **Show Mini** releases the old binding. Clearing it
+turns off the helper’s hotkey. Resetting it uses the app’s Windows default,
+`Win+Alt+P`, when available.
+
+The helper identifies the Mini document through Windows UI Automation. If an
+app update changes the route or window styles, the shortcut falls back to
+ChatGPT. To stop the helper, select **Exit** from its AutoHotkey tray menu.
+
+Run `tests/ChatGPTMiniToggle.Tests.ahk` with the same interpreter to check
+window matching and live shortcut edits. Pass `/probe` to print the visible Mini window handle,
+or zero, without changing focus.

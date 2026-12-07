@@ -1,0 +1,35 @@
+name: Validate Mini toggle
+on:
+  pull_request:
+    paths:
+      - src/ChatGPTMiniToggle.ahk
+      - src/Json.ahk
+      - tests/ChatGPTMiniToggle.Tests.ahk
+      - .github/workflows/mini-toggle.yml
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Validate script and test Mini document matching
+        shell: pwsh
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP 'ahk.zip'
+          $dir = Join-Path $env:RUNNER_TEMP 'ahk'
+          Invoke-WebRequest 'https://github.com/AutoHotkey/AutoHotkey/releases/download/v2.0.28/AutoHotkey_2.0.28.zip' -OutFile $zip
+          if ((Get-FileHash $zip).Hash -ne 'B63BE7548792B4AD0DFE424D91CC69376694ED2F758245B7A75A0C77D693B478') {
+              throw 'Unexpected AutoHotkey archive.'
+          }
+          Expand-Archive $zip $dir
+          $runtime = Join-Path $dir 'AutoHotkey64.exe'
+          & $runtime /ErrorStdOut /Validate src\ChatGPTMiniToggle.ahk | Out-Host
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & $runtime /ErrorStdOut tests\LayoutConfig.Tests.ahk | Out-Host
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & $runtime /ErrorStdOut tests\ChatGPTMiniToggle.Tests.ahk | Out-Host
+          exit $LASTEXITCODE
