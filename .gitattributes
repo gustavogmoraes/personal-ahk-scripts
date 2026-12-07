@@ -1,0 +1,3 @@
+# The Agent Toolset offline installer verifies these files against Git blob bytes.
+src/ChatGPTMiniToggle.ahk text eol=lf
+src/Json.ahk text eol=lf

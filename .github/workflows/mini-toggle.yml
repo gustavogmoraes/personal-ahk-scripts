@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - src/ChatGPTMiniToggle.ahk
+      - src/Json.ahk
       - tests/ChatGPTMiniToggle.Tests.ahk
       - .github/workflows/mini-toggle.yml
 
@@ -27,6 +28,8 @@ jobs:
           Expand-Archive $zip $dir
           $runtime = Join-Path $dir 'AutoHotkey64.exe'
           & $runtime /ErrorStdOut /Validate src\ChatGPTMiniToggle.ahk | Out-Host
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & $runtime /ErrorStdOut tests\LayoutConfig.Tests.ahk | Out-Host
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           & $runtime /ErrorStdOut tests\ChatGPTMiniToggle.Tests.ahk | Out-Host
           exit $LASTEXITCODE
